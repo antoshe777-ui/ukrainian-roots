@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ukrainian Roots — an ancestry archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --soil:#1b1712;
+    --soil-2:#221d16;
+    --parchment:#ece2c8;
+    --parchment-dim:#b3a68a;
+    --gold:#b8935a;
+    --sage:#7a8f5c;
+    --clay:#9c5240;
+    --line:#3d362a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--soil);
+    color:var(--parchment);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(27,23,18,.94);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;max-width:900px;margin:0 auto;}
+  .brand{font-family:'PT Serif',serif;font-size:19px;}
+  .brand span{color:var(--gold);}
+  .navlinks{display:flex;gap:26px;font-size:14px;}
+  .navlinks a{text-decoration:none;color:var(--parchment-dim);border-bottom:1px solid transparent;padding-bottom:2px;transition:color .15s,border-color .15s;}
+  .navlinks a:hover{color:var(--parchment);border-color:var(--gold);}
+
+  /* root motif divider */
+  .root-divider{width:100%;display:block;margin:0 auto;opacity:.85;}
+
+  .hero{position:relative;padding:100px 0 40px;overflow:hidden;}
+  .hero-inner{position:relative;z-index:2;}
+  .hero h1{
+    font-family:'PT Serif',serif;font-weight:700;
+    font-size:clamp(34px,5.2vw,54px);
+    line-height:1.15;max-width:760px;margin:16px 0 20px;
+  }
+  .hero h1 em{color:var(--gold);font-style:italic;}
+  .hero p.lead{max-width:560px;color:var(--parchment-dim);font-size:16px;}
+  .hero-roots{position:absolute;bottom:-10px;left:0;width:100%;z-index:1;pointer-events:none;}
+
+  section{padding:64px 0;border-top:1px solid var(--line);}
+  h2{font-family:'PT Serif',serif;font-size:27px;margin:10px 0 20px;font-weight:700;}
+  p{color:var(--parchment-dim);font-size:15.5px;max-width:660px;}
+  p+p{margin-top:14px;}
+  strong{color:var(--parchment);font-weight:600;}
+
+  .founder{display:flex;gap:26px;align-items:flex-start;}
+  .founder-mark{
+    width:52px;height:52px;flex:none;border-radius:2px;
+    background:var(--gold);color:var(--soil);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'PT Serif',serif;font-weight:700;font-size:19px;
+  }
+  .badge{
+    display:inline-block;margin-top:14px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    color:var(--gold);border:1px solid var(--line);
+    padding:6px 10px;border-radius:2px;
+  }
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:24px;}
+  .step{border-left:2px solid var(--gold);padding-left:16px;}
+  .step h3{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+  .step p{font-size:14.5px;}
+
+  .region-group{margin-top:38px;}
+  .region-label{
+    display:flex;align-items:baseline;gap:10px;
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--sage);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px;
+  }
+  .region-count{color:var(--parchment-dim);text-transform:none;letter-spacing:0;}
+
+  .entry{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:18px;padding:18px 0;border-bottom:1px solid var(--line);
+    cursor:pointer;transition:padding-left .15s;
+  }
+  .entry:hover{padding-left:8px;}
+  .entry-left{display:flex;flex-direction:column;gap:6px;}
+  .entry-title{font-family:'PT Serif',serif;font-size:17px;color:var(--parchment);}
+  .entry-path{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;
+    color:var(--gold);letter-spacing:.02em;
+  }
+  .entry-meta{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--parchment-dim);}
+  .entry-arrow{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold);white-space:nowrap;}
+
+  .club-box{
+    margin-top:26px;border:1px solid var(--line);padding:26px;border-radius:2px;
+    display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;
+    color:var(--soil);background:var(--gold);
+    padding:11px 18px;border-radius:2px;text-decoration:none;display:inline-block;white-space:nowrap;
+  }
+
+  footer{padding:40px 0;}
+  footer p{font-size:13px;color:var(--line);}
+
+  #detail{display:none;position:fixed;inset:0;background:var(--soil);overflow-y:auto;z-index:100;}
+  #detail.open{display:block;}
+  .detail-close{
+    position:sticky;top:0;background:var(--soil);border-bottom:1px solid var(--line);
+    padding:16px 28px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold);cursor:pointer;
+  }
+  .detail-body{max-width:720px;margin:0 auto;padding:60px 28px 100px;}
+  .detail-tag{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--sage);text-transform:uppercase;letter-spacing:.08em;}
+  .detail-path{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold);
+    margin-top:10px;padding:10px 14px;border:1px solid var(--line);display:inline-block;border-radius:2px;
+  }
+  .detail-pull{
+    font-family:'PT Serif',serif;font-style:italic;font-size:26px;line-height:1.4;
+    color:var(--parchment);margin:24px 0 34px;border-left:2px solid var(--clay);padding-left:20px;
+  }
+  .detail-text p{max-width:none;font-family:'PT Serif',serif;color:var(--parchment-dim);font-size:17px;line-height:1.85;margin-bottom:16px;}
+  .detail-meta{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--parchment-dim);}
+
+  @media(max-width:640px){
+    .cols{grid-template-columns:1fr;}
+    nav{flex-direction:column;gap:14px;align-items:flex-start;}
+    .founder{flex-direction:column;}
+    .entry{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand">Ukrainian <span>Roots</span></div>
+    <div class="navlinks">
+      <a href="#archive">Архів</a>
+      <a href="#method">Методологія</a>
+      <a href="#about">Засновник</a>
+      <a href="#club">Клуб</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" style="border-top:none;">
+  <div class="wrap hero-inner">
+    <div class="eyebrow">ukrainian roots · an ancestry archive</div>
+    <h1>Every Ukrainian family is standing at the end of <em>a line that moved</em>.</h1>
+    <p class="lead">
+      Ukrainian Roots collects the stories behind that movement — how families arrived where they are, what borders shifted around them instead of the other way, and which threads of Polish, Jewish, Crimean Tatar, Armenian, Greek, Roma, or Russian heritage still run quietly through Ukrainian identity today.
+    </p>
+  </div>
+  <svg class="hero-roots" viewBox="0 0 900 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,10 C150,10 120,60 260,55 C360,52 340,20 460,25 C560,29 540,70 680,66 C780,63 760,15 900,12"
+          fill="none" stroke="#b8935a" stroke-width="1" opacity="0.5"/>
+    <path d="M120,60 C130,72 150,80 165,88" fill="none" stroke="#b8935a" stroke-width="1" opacity="0.4"/>
+    <path d="M340,20 C350,8 365,4 380,0" fill="none" stroke="#b8935a" stroke-width="1" opacity="0.4"/>
+    <path d="M540,70 C555,80 575,84 600,90" fill="none" stroke="#7a8f5c" stroke-width="1" opacity="0.4"/>
+    <path d="M760,15 C775,6 790,4 810,8" fill="none" stroke="#7a8f5c" stroke-width="1" opacity="0.4"/>
+  </svg>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <div class="eyebrow">процес</div>
+    <h2>How each story is collected</h2>
+    <p>Ukrainian Roots isn't a survey. It's a structured, hour-long conversation, always followed the same way, so what ends up published can be trusted.</p>
+    <div class="cols">
+      <div class="step">
+        <h3>01 — Consent</h3>
+        <p>Every participant signs a consent form before we begin, choosing exactly how they're identified — full name, first name, or an anonymized description — and can withdraw at any time.</p>
+      </div>
+      <div class="step">
+        <h3>02 — The interview</h3>
+        <p>A guided but open conversation: where the family traces back to, how and why they ended up where they are, and what of that origin still lives in daily life.</p>
+      </div>
+      <div class="step">
+        <h3>03 — Transcription</h3>
+        <p>Transcribed first in the language it was told in — Ukrainian, Russian, or Polish — before any translation happens, so nothing is lost in the moment of retelling.</p>
+      </div>
+      <div class="step">
+        <h3>04 — Review</h3>
+        <p>A second, independent speaker checks every English translation against the original before publication, and the subject reviews the final transcript before it goes live.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="archive">
+  <div class="wrap">
+    <div class="eyebrow">архів</div>
+    <h2>The archive</h2>
+    <p>Organized by where each family's line begins. The path shown under each title traces their route to where they are now.</p>
+
+    <div class="region-group">
+      <div class="region-label">Roots from Poland <span class="region-count">— 2 entries</span></div>
+
+      <div class="entry" onclick="openDetail('t1')">
+        <div class="entry-left">
+          <div class="entry-title">"My great-grandmother crossed a border that isn't there anymore."</div>
+          <div class="entry-path">Kraków → Lviv → Kyiv — three generations</div>
+          <div class="entry-meta">Олена, 41 — вчителька</div>
+        </div>
+        <div class="entry-arrow">читати →</div>
+      </div>
+
+      <div class="entry" onclick="openDetail('t2')">
+        <div class="entry-left">
+          <div class="entry-title">"We're Polish on paper and Ukrainian in every other way."</div>
+          <div class="entry-path">Przemyśl → Ternopil — two generations</div>
+          <div class="entry-meta">Анонімно, 33</div>
+        </div>
+        <div class="entry-arrow">читати →</div>
+      </div>
+    </div>
+
+    <div class="region-group">
+      <div class="region-label">Roots from Crimea <span class="region-count">— 1 entry</span></div>
+
+      <div class="entry" onclick="openDetail('t3')">
+        <div class="entry-left">
+          <div class="entry-title">"My grandmother was born on a train, mid-deportation."</div>
+          <div class="entry-path">Bakhchysarai → Uzbekistan → Kyiv — three generations</div>
+          <div class="entry-meta">Дмитро, 52 — інженер, Crimean Tatar heritage</div>
+        </div>
+        <div class="entry-arrow">читати →</div>
+      </div>
+    </div>
+
+    <!-- ADD MORE ENTRIES:
+         1. Copy a .region-group block for a new region of origin, or one .entry block within an existing group
+         2. Match the id in onclick="openDetail('idN')" to a hidden #detail div below
+         3. The .entry-path line should be a short migration chain: Origin → Stop → Current, generations
+    -->
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">засновник</div>
+    <h2>Why this archive exists</h2>
+    <div class="founder">
+      <div class="founder-mark">ЕШ</div>
+      <div>
+        <p>
+          I'm Anthony — Ентоні Шешеня. This project started with a shoebox. My grandmother kept one full of old photographs, and every time I asked about someone in them, I got a story I'd never heard — about a border, a resettlement, a name changed for safety, a language quietly dropped and another quietly kept.
+        </p>
+        <p>
+          In 2020, I researched my own family's history through those photographs for a citywide project through Kyiv's Small Academy of Sciences (Kyiv MAN), and it was recognized among the top entries in their "Photo from the Family Archive" competition. That project taught me something I didn't expect: almost nobody's family history is simple, and almost nobody writes it down until someone asks. Ukrainian Roots is that same question, asked of many families instead of one.
+        </p>
+        <div class="badge">KMAN — Kyiv-wide competition, recognized entry, 2020</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="club" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="eyebrow">долучитися</div>
+    <h2>The club behind the archive</h2>
+    <p>
+      Ukrainian Roots runs on a small team — interviewers, translators, transcribers, and researchers who help ground each interview in real history instead of guesswork. If your school has a Slavic studies, history, or language club, or you'd like to help start one, we're looking for people who speak Ukrainian, Russian, or Polish, or who just want to help ask better questions.
+    </p>
+    <div class="club-box">
+      <p style="max-width:420px;margin:0;">Want to join, volunteer as a translator, or nominate someone to interview?</p>
+      <a class="btn" href="mailto:youremail@example.com">Get in touch →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Ukrainian Roots — an archive of Ukrainian ancestry and migration. Published with informed consent. © 2026.</p>
+  </div>
+</footer>
+
+<div id="detail">
+  <div class="detail-close" onclick="closeDetail()">← back to archive</div>
+  <div class="detail-body">
+
+    <div id="t1" class="testimony">
+      <div class="detail-tag">Roots from Poland</div>
+      <div class="detail-path">Kraków → Lviv → Kyiv — three generations</div>
+      <div class="detail-pull">"My great-grandmother crossed a border that isn't there anymore."</div>
+      <div class="detail-text">
+        <p>[REPLACE WITH REAL TRANSCRIPT — Олена's interview goes here. Keep it first-person, translated but true to how she actually spoke. Lead with the migration story, then let identity and present-day reflection follow, matching the interview structure.]</p>
+        <p>[Continue across as many paragraphs as needed.]</p>
+      </div>
+      <div class="detail-meta">Олена, 41 — вчителька · Interviewed [date] · Translated and reviewed by [name]</div>
+    </div>
+
+    <div id="t2" class="testimony" style="display:none;">
+      <div class="detail-tag">Roots from Poland</div>
+      <div class="detail-path">Przemyśl → Ternopil — two generations</div>
+      <div class="detail-pull">"We're Polish on paper and Ukrainian in every other way."</div>
+      <div class="detail-text">
+        <p>[REPLACE WITH REAL TRANSCRIPT.]</p>
+      </div>
+      <div class="detail-meta">Anonymous, 33 · Interviewed [date]</div>
+    </div>
+
+    <div id="t3" class="testimony" style="display:none;">
+      <div class="detail-tag">Roots from Crimea</div>
+      <div class="detail-path">Bakhchysarai → Uzbekistan → Kyiv — three generations</div>
+      <div class="detail-pull">"My grandmother was born on a train, mid-deportation."</div>
+      <div class="detail-text">
+        <p>[REPLACE WITH REAL TRANSCRIPT — Дмитро's interview, Crimean Tatar deportation and return history.]</p>
+      </div>
+      <div class="detail-meta">Дмитро, 52 — інженер · Interviewed [date]</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function openDetail(id){
+    document.querySelectorAll('#detail .testimony').forEach(function(el){
+      el.style.display = (el.id === id) ? 'block' : 'none';
+    });
+    document.getElementById('detail').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    window.scrollTo(0,0);
+    window.location.hash = id;
+  }
+  function closeDetail(){
+    document.getElementById('detail').classList.remove('open');
+    document.body.style.overflow = '';
+    history.replaceState(null, '', window.location.pathname);
+  }
+  window.addEventListener('load', function(){
+    var hash = window.location.hash.replace('#','');
+    if(document.getElementById(hash)) openDetail(hash);
+  });
+</script>
+
+</body>
+</html>
